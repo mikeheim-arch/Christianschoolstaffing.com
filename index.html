@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ChristianSchoolStaffing.com – Where Calling Meets Classroom</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #1a2e4a;
+    --gold: #c9913a;
+    --gold-light: #e8b96a;
+    --cream: #faf7f2;
+    --warm-white: #ffffff;
+    --slate: #3d5166;
+    --light-slate: #7a92a8;
+    --border: #dde3ea;
+    --text: #2b3a4a;
+    --muted: #6b7f8f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── TOP BAR ── */
+  .top-bar {
+    background: var(--navy);
+    color: #aec3d4;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    padding: 7px 0;
+    text-align: center;
+  }
+  .top-bar a { color: var(--gold-light); text-decoration: none; margin: 0 10px; }
+  .top-bar a:hover { text-decoration: underline; }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--warm-white);
+    border-bottom: 3px solid var(--gold);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(26,46,74,0.10);
+  }
+  .header-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    gap: 20px;
+  }
+  .logo-wrap { display: flex; flex-direction: column; line-height: 1.1; text-decoration: none; }
+  .logo-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 900;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+  }
+  .logo-main span { color: var(--gold); }
+  .logo-sub {
+    font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--light-slate);
+    font-weight: 700;
+  }
+
+  nav { display: flex; align-items: center; gap: 4px; }
+  nav a {
+    font-size: 14px; font-weight: 700;
+    color: var(--slate); text-decoration: none;
+    padding: 8px 13px; border-radius: 4px;
+    transition: background 0.18s, color 0.18s;
+    letter-spacing: 0.02em;
+  }
+  nav a:hover { background: var(--cream); color: var(--navy); }
+  .nav-cta {
+    background: var(--gold) !important;
+    color: white !important;
+    border-radius: 5px;
+    padding: 9px 18px !important;
+    margin-left: 6px;
+  }
+  .nav-cta:hover { background: var(--navy) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #243f5e 60%, #1e3a5a 100%);
+    color: white;
+    padding: 72px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-cross {
+    font-size: 22px; color: var(--gold-light); margin-bottom: 14px;
+    letter-spacing: 6px; opacity: 0.8;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 900; line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .hero h1 em { color: var(--gold-light); font-style: normal; }
+  .hero p {
+    font-size: 18px; font-weight: 300; color: #c8dae8;
+    max-width: 520px; margin: 0 auto 36px;
+  }
+
+  /* Search box */
+  .search-box {
+    background: white; border-radius: 10px;
+    padding: 26px 30px; max-width: 680px;
+    margin: 0 auto; box-shadow: 0 8px 40px rgba(0,0,0,0.22);
+  }
+  .search-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; color: var(--navy); margin-bottom: 16px;
+  }
+  .search-row {
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .search-row input, .search-row select {
+    flex: 1; min-width: 160px;
+    border: 1.5px solid var(--border); border-radius: 6px;
+    padding: 11px 14px; font-size: 15px; font-family: 'Lato', sans-serif;
+    color: var(--text); background: #f6f9fc;
+    outline: none; transition: border 0.18s;
+  }
+  .search-row input:focus, .search-row select:focus { border-color: var(--gold); }
+  .search-btn {
+    background: var(--gold); color: white;
+    border: none; border-radius: 6px;
+    padding: 11px 28px; font-size: 15px; font-weight: 700;
+    cursor: pointer; font-family: 'Lato', sans-serif;
+    letter-spacing: 0.04em; transition: background 0.18s;
+    white-space: nowrap;
+  }
+  .search-btn:hover { background: var(--navy); }
+  .search-links { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .search-links a { color: var(--gold); text-decoration: none; font-weight: 700; margin: 0 8px; }
+  .search-links a:hover { text-decoration: underline; }
+
+  /* ── TWO-PATH SECTION ── */
+  .two-path {
+    max-width: 1180px; margin: 54px auto 10px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+    padding: 0 24px;
+  }
+  .path-card {
+    background: white; border-radius: 10px;
+    border-top: 4px solid var(--gold);
+    padding: 34px 32px;
+    box-shadow: 0 2px 16px rgba(26,46,74,0.07);
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .path-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(26,46,74,0.12); }
+  .path-icon { font-size: 36px; margin-bottom: 12px; }
+  .path-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: var(--navy); margin-bottom: 10px;
+  }
+  .path-card p { color: var(--muted); font-size: 15px; margin-bottom: 20px; line-height: 1.65; }
+  .path-links { display: flex; flex-direction: column; gap: 9px; }
+  .path-link {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--slate);
+    font-size: 14px; font-weight: 700; letter-spacing: 0.02em;
+    background: var(--cream); border-radius: 6px;
+    padding: 10px 14px; transition: background 0.15s, color 0.15s;
+    border: 1px solid var(--border);
+  }
+  .path-link:hover { background: var(--navy); color: white; }
+  .path-link .arrow { margin-left: auto; opacity: 0.5; }
+
+  /* ── POPULAR CATEGORIES ── */
+  .section { max-width: 1180px; margin: 50px auto; padding: 0 24px; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700; color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .section-sub { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+  .section-title-bar {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 20px;
+  }
+  .view-all {
+    font-size: 13px; font-weight: 700; color: var(--gold);
+    text-decoration: none; letter-spacing: 0.04em;
+  }
+  .view-all:hover { text-decoration: underline; }
+
+  .cat-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px;
+  }
+  .cat-chip {
+    background: white; border: 1.5px solid var(--border);
+    border-radius: 8px; padding: 16px 16px;
+    text-decoration: none; color: var(--slate);
+    font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; gap: 10px;
+    transition: all 0.17s;
+  }
+  .cat-chip:hover { background: var(--navy); color: white; border-color: var(--navy); }
+  .cat-chip .ic { font-size: 20px; }
+
+  /* ── RECENT JOBS ── */
+  .jobs-grid { display: flex; flex-direction: column; gap: 12px; }
+  .job-card {
+    background: white; border-radius: 8px;
+    border-left: 4px solid var(--gold);
+    padding: 18px 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 1px 6px rgba(26,46,74,0.06);
+    text-decoration: none; color: inherit;
+    transition: box-shadow 0.17s, border-color 0.17s;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .job-card:hover { box-shadow: 0 4px 18px rgba(26,46,74,0.13); border-color: var(--navy); }
+  .job-info h4 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .job-info p { font-size: 13.5px; color: var(--muted); }
+  .job-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .job-tag {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+    background: #eef3f8; color: var(--slate);
+    padding: 4px 10px; border-radius: 20px;
+  }
+  .job-tag.new { background: #fff4e0; color: #b07818; }
+  .job-new-badge {
+    background: var(--gold); color: white;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
+    padding: 3px 9px; border-radius: 20px;
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--navy);
+    padding: 38px 24px; margin: 52px 0;
+  }
+  .stats-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px; text-align: center;
+  }
+  .stat-item { color: white; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px; font-weight: 900; color: var(--gold-light);
+    display: block;
+  }
+  .stat-label { font-size: 13px; color: #8eacc4; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; }
+
+  /* ── WHY US ── */
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .why-card {
+    background: white; border-radius: 10px;
+    padding: 28px 26px;
+    box-shadow: 0 2px 12px rgba(26,46,74,0.07);
+    border-bottom: 3px solid var(--gold);
+  }
+  .why-icon { font-size: 28px; margin-bottom: 14px; }
+  .why-card h3 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--navy); margin-bottom: 8px; }
+  .why-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy); color: #8eacc4;
+    padding: 52px 24px 24px;
+    margin-top: 60px;
+  }
+  .footer-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px; padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand .logo-main { color: white; font-size: 20px; }
+  .footer-brand .logo-main span { color: var(--gold-light); }
+  .footer-brand p { font-size: 13.5px; line-height: 1.7; margin-top: 12px; max-width: 260px; }
+  .footer-col h4 {
+    color: white; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .footer-col a {
+    display: block; color: #8eacc4; text-decoration: none;
+    font-size: 13.5px; margin-bottom: 9px; transition: color 0.15s;
+  }
+  .footer-col a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    max-width: 1180px; margin: 22px auto 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12.5px; flex-wrap: wrap; gap: 10px;
+  }
+  .footer-bottom a { color: #8eacc4; text-decoration: none; }
+  .footer-bottom a:hover { color: var(--gold-light); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    .two-path { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    nav { display: none; }
+  }
+  @media (max-width: 540px) {
+    .footer-inner { grid-template-columns: 1fr; }
+    .search-row { flex-direction: column; }
+    .hero { padding: 48px 16px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <a href="#">Sign In</a> |
+  <a href="#">Create Account</a> |
+  <a href="#">Post a Job</a> |
+  <a href="#">Help / FAQ</a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo-wrap" href="#">
+      <span class="logo-main">Christian<span>School</span>Staffing</span>
+      <span class="logo-sub">Where Calling Meets Classroom</span>
+    </a>
+    <nav>
+      <a href="#">Find Jobs</a>
+      <a href="#">Post Resume</a>
+      <a href="#">Career Tools</a>
+      <a href="#">For Schools</a>
+      <a href="#" class="nav-cta">Post a Job</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-cross">✝ &nbsp; ✝ &nbsp; ✝</div>
+  <h1>Find Your <em>Calling</em> in<br/>Christian Education</h1>
+  <p>The premier job board connecting passionate educators with Christian schools nationwide.</p>
+
+  <div class="search-box">
+    <h3>Search Christian School Jobs</h3>
+    <div class="search-row">
+      <input type="text" placeholder="Job title, keyword, or school…" />
+      <input type="text" placeholder="City, State, or Zip" />
+      <select>
+        <option value="">All Positions</option>
+        <option>Teacher – Elementary</option>
+        <option>Teacher – Secondary</option>
+        <option>Principal / Head of School</option>
+        <option>Administrator</option>
+        <option>Counselor</option>
+        <option>Coach / Athletics</option>
+        <option>Support Staff</option>
+        <option>Early Childhood</option>
+      </select>
+      <button class="search-btn">Search Jobs</button>
+    </div>
+    <div class="search-links">
+      <a href="#">Post a Resume</a> &bull;
+      <a href="#">Post a Job Opening</a> &bull;
+      <a href="#">Browse All Jobs</a>
+    </div>
+  </div>
+</section>
+
+<!-- TWO PATHS -->
+<div class="two-path">
+  <div class="path-card">
+    <div class="path-icon">🎓</div>
+    <h2>I'm Looking for a Position</h2>
+    <p>Browse hundreds of openings at Christian schools across the country. Post your resume and let schools find you.</p>
+    <div class="path-links">
+      <a class="path-link" href="#">🔍 Search Job Openings <span class="arrow">›</span></a>
+      <a class="path-link" href="#">📄 Post My Resume <span class="arrow">›</span></a>
+      <a class="path-link" href="#">🛠 Career Tools &amp; Resources <span class="arrow">›</span></a>
+      <a class="path-link" href="#">📬 Get Job Alerts by Email <span class="arrow">›</span></a>
+    </div>
+  </div>
+  <div class="path-card">
+    <div class="path-icon">🏫</div>
+    <h2>I'm Hiring for My School</h2>
+    <p>Reach thousands of qualified, mission-aligned Christian educators. Access our resume database to find the right fit.</p>
+    <div class="path-links">
+      <a class="path-link" href="#">➕ Post a Job Opening <span class="arrow">›</span></a>
+      <a class="path-link" href="#">🗂 Browse Resume Database <span class="arrow">›</span></a>
+      <a class="path-link" href="#">📋 View Pricing Plans <span class="arrow">›</span></a>
+      <a class="path-link" href="#">📞 Talk to a Staffing Specialist <span class="arrow">›</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- POPULAR CATEGORIES -->
+<section class="section">
+  <div class="section-title-bar">
+    <div>
+      <div class="section-title">Popular Job Categories</div>
+      <div class="section-sub">Explore positions at Christian schools nationwide</div>
+    </div>
+    <a class="view-all" href="#">View All Categories ›</a>
+  </div>
+  <div class="cat-grid">
+    <a class="cat-chip" href="#"><span class="ic">📖</span> Bible / Theology</a>
+    <a class="cat-chip" href="#"><span class="ic">🧮</span> Math &amp; Science</a>
+    <a class="cat-chip" href="#"><span class="ic">📝</span> English / Language Arts</a>
+    <a class="cat-chip" href="#"><span class="ic">🌍</span> History &amp; Social Studies</a>
+    <a class="cat-chip" href="#"><span class="ic">🎵</span> Music &amp; Fine Arts</a>
+    <a class="cat-chip" href="#"><span class="ic">🏃</span> Coaches &amp; Athletics</a>
+    <a class="cat-chip" href="#"><span class="ic">👶</span> Early Childhood / PreK</a>
+    <a class="cat-chip" href="#"><span class="ic">🏫</span> Principal / Head of School</a>
+    <a class="cat-chip" href="#"><span class="ic">🖥</span> Technology / STEM</a>
+    <a class="cat-chip" href="#"><span class="ic">💬</span> Counselor / Chaplain</a>
+    <a class="cat-chip" href="#"><span class="ic">🌐</span> Special Education</a>
+    <a class="cat-chip" href="#"><span class="ic">⚙️</span> Admin &amp; Support Staff</a>
+  </div>
+</section>
+
+<!-- RECENT JOBS -->
+<section class="section">
+  <div class="section-title-bar">
+    <div>
+      <div class="section-title">Just Added</div>
+      <div class="section-sub">The latest openings from Christian schools</div>
+    </div>
+    <a class="view-all" href="#">Find More Jobs ›</a>
+  </div>
+  <div class="jobs-grid">
+
+    <a class="job-card" href="#">
+      <div class="job-info">
+        <h4>Upper School Bible Teacher</h4>
+        <p>Grace Christian Academy &nbsp;·&nbsp; Nashville, Tennessee</p>
+      </div>
+      <div class="job-meta">
+        <span class="job-tag">Full-Time</span>
+        <span class="job-tag">Secondary</span>
+        <span class="job-new-badge">NEW</span>
+      </div>
+    </a>
+
+    <a class="job-card" href="#">
+      <div class="job-info">
+        <h4>Elementary Principal</h4>
+        <p>Cornerstone Christian School &nbsp;·&nbsp; Dallas, Texas</p>
+      </div>
+      <div class="job-meta">
+        <span class="job-tag">Full-Time</span>
+        <span class="job-tag">Leadership</span>
+        <span class="job-new-badge">NEW</span>
+      </div>
+    </a>
+
+    <a class="job-card" href="#">
+      <div class="job-info">
+        <h4>High School Math Teacher</h4>
+        <p>Calvary Christian High School &nbsp;·&nbsp; Orlando, Florida</p>
+      </div>
+      <div class="job-meta">
+        <span class="job-tag">Full-Time</span>
+        <span class="job-tag">Secondary</span>
+      </div>
+    </a>
+
+    <a class="job-card" href="#">
+      <div class="job-info">
+        <h4>PreK / Kindergarten Teacher</h4>
+        <p>Heritage Christian Academy &nbsp;·&nbsp; Phoenix, Arizona</p>
+      </div>
+      <div class="job-meta">
+        <span class="job-tag">Full-Time</span>
+        <span class="job-tag">Early Childhood</span>
+        <span class="job-new-badge">NEW</span>
+      </div>
+    </a>
+
+    <a class="job-card" href="#">
+      <div class="job-info">
+        <h4>School Counselor</h4>
+        <p>Covenant Classical School &nbsp;·&nbsp; Charlotte, North Carolina</p>
+      </div>
+      <div class="job-meta">
+        <span class="job-tag">Full-Time</span>
+        <span class="job-tag">Counseling</span>
+      </div>
+    </a>
+
+    <a class="job-card" href="#">
+      <div class="job-info">
+        <h4>Middle School Science Teacher</h4>
+        <p>Redeemer Lutheran School &nbsp;·&nbsp; Minneapolis, Minnesota</p>
+      </div>
+      <div class="job-meta">
+        <span class="job-tag">Full-Time</span>
+        <span class="job-tag">Middle School</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <span class="stat-num">4,200+</span>
+      <span class="stat-label">Active Job Listings</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">12,000+</span>
+      <span class="stat-label">Registered Educators</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">1,800+</span>
+      <span class="stat-label">Christian Schools</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">All 50</span>
+      <span class="stat-label">States Represented</span>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="section">
+  <div class="section-title-bar">
+    <div>
+      <div class="section-title">Why ChristianSchoolStaffing.com?</div>
+      <div class="section-sub">Built for mission-driven schools and educators</div>
+    </div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">✝️</div>
+      <h3>Faith-Focused</h3>
+      <p>Every listing is from a school committed to integrating Christian faith with academic excellence.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎯</div>
+      <h3>Mission Alignment</h3>
+      <p>We help you find not just a job, but a community where your faith and gifts are valued and celebrated.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔒</div>
+      <h3>Vetted Schools</h3>
+      <p>Posting schools are verified Christian institutions — from classical academies to K–12 campuses.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📣</div>
+      <h3>Reach &amp; Visibility</h3>
+      <p>Schools reach thousands of qualified candidates. Educators get in front of hundreds of hiring schools.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-main">Christian<span>School</span>Staffing</div>
+      <p>The premier online destination for Christian school employment. Connecting educators and schools across the nation since day one.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Job Seekers</h4>
+      <a href="#">Search Jobs</a>
+      <a href="#">Post a Resume</a>
+      <a href="#">Career Tools</a>
+      <a href="#">Job Alerts</a>
+      <a href="#">Resume Help</a>
+      <a href="#">Interview Tips</a>
+    </div>
+    <div class="footer-col">
+      <h4>Employers</h4>
+      <a href="#">Post a Job</a>
+      <a href="#">Resume Database</a>
+      <a href="#">Pricing</a>
+      <a href="#">Staffing Services</a>
+      <a href="#">Background Checks</a>
+      <a href="#">Contact a Specialist</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Advertise</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Site Map</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ChristianSchoolStaffing.com · All Rights Reserved</span>
+    <span>
+      <a href="#">Privacy</a> &nbsp;|&nbsp;
+      <a href="#">Terms</a> &nbsp;|&nbsp;
+      <a href="#">Contact</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
